@@ -9,6 +9,15 @@ const searchParams = new URLSearchParams({
   safesearch: true,
 });
 
-export function getImagesByQuery(query) {
-	return axios.get(`/?${searchParams}&q=${query}`);
+export function getImagesByQuery (query) {
+	 return axios.get(`/?${searchParams}&q=${query}`)
+	 	.then(response => {
+	 		 return response.data.hits;
+	 	})
+	 	.catch(error => {
+	 		console.log(error);
+	 		console.log(error.status);
+	 		console.log(error.statusText);
+	 		return error;
+	 	});
 }
