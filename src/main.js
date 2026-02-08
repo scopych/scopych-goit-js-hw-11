@@ -9,8 +9,8 @@ form.addEventListener("submit", handleSubmit);
 
 function handleSubmit(event) {
   event.preventDefault();
-  const form = event.target;
-  const search_text = form.elements["search-text"].value;
+  const currentForm = event.target;
+  const search_text = currentForm.elements["search-text"].value;
   
   if (search_text.trim() === "") {
     return;

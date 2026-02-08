@@ -16,8 +16,8 @@ export function getImagesByQuery (query) {
 	 	})
 	 	.catch(error => {
 	 		console.log(error);
-	 		console.log(error.status);
-	 		console.log(error.statusText);
+	 		console.log(error.response?.status);
+	 		console.log(error.response?.statusText);
 	 		return error;
 	 	});
 }
